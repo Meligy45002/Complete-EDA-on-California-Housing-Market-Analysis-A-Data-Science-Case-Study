@@ -122,12 +122,17 @@ jupyter notebook &quot;House price Data EDA.ipynb&quot;</code></pre></div></sect
 <footer><div class="wrap"><span>Built by Ahmed Mohamed Ezzat · <a href="https://meligy45002.github.io/">Portfolio</a></span><span><a href="https://github.com/Meligy45002/Complete-EDA-on-California-Housing-Market-Analysis-A-Data-Science-Case-Study">Source on GitHub</a></span></div></footer>
 <script>
 const chartIds = ["plot_00.json","plot_14.json","plot_22.json","plot_21.json"];
-const dark = {paper_bgcolor:"rgba(0,0,0,0)", plot_bgcolor:"rgba(0,0,0,0)", font:{family:"Inter, system-ui, sans-serif", color:"#0b1220", size:12}};
 Promise.all(chartIds.map(f=>fetch("assets/"+f).then(r=>r.json()))).then(figs=>{
   figs.forEach((fig,i)=>{
-    fig.layout = Object.assign({}, fig.layout, dark, {autosize:true, margin:{l:56,r:20,t:30,b:48}});
-    fig.config = {responsive:true, displaylogo:false};
-    if(i===3){ fig.layout.title = {text:"Correlation heatmap", font:{size:13}}; }
+    const L = Object.assign({}, fig.layout);
+    delete L.width; delete L.height; delete L.title; delete L.margin;
+    L.paper_bgcolor = "rgba(0,0,0,0)"; L.plot_bgcolor = "rgba(0,0,0,0)";
+    L.font = {family:"Inter, system-ui, sans-serif", color:"#334155", size:11.5};
+    L.autosize = true; L.margin = {l:56, r:20, t:18, b:46};
+    if(i===0){ L.showlegend = false; }
+    if(i===3){ L.margin = {l:74, r:20, t:12, b:64}; }
+    fig.layout = L;
+    fig.config = {responsive:true, displaylogo:false, modeBarButtonsToRemove:["lasso2d","select2d"]};
     Plotly.newPlot("chart"+i, fig.data, fig.layout, fig.config);
   });
 }).catch(e=>{ document.getElementById("chart0").innerHTML = "<p style='color:#556075;padding:20px'>Charts could not load: "+e+"</p>"; });
